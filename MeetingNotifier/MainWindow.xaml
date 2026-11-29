@@ -1,0 +1,209 @@
+<Window x:Class="MeetingNotifier.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:helpers="clr-namespace:MeetingNotifier.Helpers"
+        xmlns:loc="clr-namespace:MeetingNotifier.Localization"
+        Title="Meeting Reminder" Icon="Assets/MeetingReminder.ico"
+        Width="760" Height="740" MinWidth="580" MinHeight="660"
+        WindowStartupLocation="CenterScreen" Background="{DynamicResource WindowBrush}"
+        Foreground="{DynamicResource TextBrush}" FontFamily="Segoe UI" FontSize="13">
+    <Window.Resources>
+        <loc:StatusTooltipConverter x:Key="StatusTooltipConverter"/>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+        <Style x:Key="PanelResizeHandle" TargetType="Thumb">
+            <Setter Property="Height" Value="14"/>
+            <Setter Property="Cursor" Value="SizeNS"/>
+            <Setter Property="Focusable" Value="True"/>
+            <Setter Property="ToolTip" Value="{loc:Text ResizeTooltip}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Thumb">
+                        <Border x:Name="ResizeFocus" Background="Transparent">
+                            <Border Width="38" Height="3" CornerRadius="2" Background="{DynamicResource BorderBrush}"
+                                    HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="ResizeFocus" Property="Background" Value="{DynamicResource StatusBrush}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <DataTemplate x:Key="CalendarLinkTemplate">
+            <DockPanel Margin="0,3,0,3">
+                <Button DockPanel.Dock="Right" Content="{loc:Text Remove}" Padding="9,5" Margin="4,0,0,0"
+                        Command="{Binding Tag, RelativeSource={RelativeSource AncestorType=ItemsControl}}" CommandParameter="{Binding}"
+                        ToolTip="{loc:Text RemoveTooltip}"/>
+                <Button DockPanel.Dock="Right" Style="{StaticResource SourceIndicator}" Tag="{Binding Health}"
+                        Command="{Binding DataContext.OpenLogsCommand, RelativeSource={RelativeSource AncestorType=Window}}">
+                    <Button.ToolTip><Binding Path="Status" Converter="{StaticResource StatusTooltipConverter}"/></Button.ToolTip>
+                    <AutomationProperties.Name><Binding Path="Status" StringFormat="{loc:Text LinkStatusName}"/></AutomationProperties.Name>
+                </Button>
+                <PasswordBox helpers:PasswordBoxBinding.Value="{Binding Url, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                             VerticalContentAlignment="Center" AutomationProperties.Name="{loc:Text HiddenCalendarLink}"/>
+            </DockPanel>
+        </DataTemplate>
+    </Window.Resources>
+    <Grid x:Name="MainLayout" Margin="28" LayoutUpdated="MainLayout_LayoutUpdated">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <StackPanel x:Name="WindowHeader">
+            <TextBlock Text="Meeting Reminder" FontSize="25" FontWeight="SemiBold"/>
+            <TextBlock Text="{loc:Text Tagline}" Foreground="{DynamicResource MutedBrush}" Margin="0,3,0,0"/>
+        </StackPanel>
+
+        <Grid x:Name="UpcomingArea" Grid.Row="1" MinHeight="60" Margin="0,20,0,0">
+            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+            <DockPanel Margin="0,0,0,10">
+                <Button x:Name="LogsButton" Content="{loc:Text Logs}" Command="{Binding OpenLogsCommand}" DockPanel.Dock="Right"
+                        Margin="0" Padding="12,6" ToolTip="{loc:Text LogsTooltip}"/>
+                <Button x:Name="RefreshButton" Content="{loc:Text Refresh}" Command="{Binding RefreshCommand}" DockPanel.Dock="Right"
+                        Margin="0,0,8,0" Padding="12,6" ToolTip="{loc:Text RefreshTooltip}"/>
+                <TextBlock Text="{loc:Text Upcoming}" FontSize="19" FontWeight="SemiBold" VerticalAlignment="Center"/>
+            </DockPanel>
+            <Border Grid.Row="1" Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}"
+                    BorderThickness="1" CornerRadius="6">
+                <Grid>
+                    <ListBox x:Name="UpcomingList" ItemsSource="{Binding Upcoming}" BorderThickness="0" Background="Transparent"
+                             Foreground="{DynamicResource TextBrush}" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                        <ListBox.ItemContainerStyle>
+                            <Style TargetType="ListBoxItem">
+                                <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                                <Setter Property="Padding" Value="0"/>
+                            </Style>
+                        </ListBox.ItemContainerStyle>
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="14,10">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="75"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                    <TextBlock Text="{Binding Start, StringFormat={}{0:HH:mm}}" FontWeight="SemiBold"
+                                               Foreground="{DynamicResource AccentBrush}"/>
+                                    <TextBlock Grid.Column="1" Text="{Binding Subject}" TextWrapping="Wrap"/>
+                                </Grid>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                    <TextBlock Text="{loc:Text UpcomingEmpty}" Foreground="{DynamicResource MutedBrush}"
+                               Margin="16" IsHitTestVisible="False">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Items.Count, ElementName=UpcomingList}" Value="0">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <StackPanel x:Name="Sections" Grid.Row="2" Margin="0,18,0,0">
+            <Border x:Name="SourcesBorder" Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}"
+                    BorderThickness="1" CornerRadius="6" Padding="14,12" Margin="0,0,0,8">
+                <Expander x:Name="SourcesExpander" Header="{loc:Text CalendarConnections}" ExpandDirection="Up"
+                          Foreground="{DynamicResource TextBrush}" FontWeight="SemiBold">
+                    <Grid>
+                        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                        <Thumb x:Name="SourceResizeThumb" Style="{StaticResource PanelResizeHandle}"
+                               DragDelta="PanelResizeThumb_DragDelta" KeyDown="PanelResizeThumb_KeyDown"
+                               AutomationProperties.Name="{loc:Text ResizeSourcesName}"/>
+                    <ScrollViewer x:Name="SourcesScroll" Grid.Row="1" Height="190"
+                                  VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" FontWeight="Normal">
+                        <StackPanel Margin="0,0,8,14">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="Microsoft Graph" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                <Button x:Name="GraphIndicator" Style="{StaticResource SourceIndicator}" Tag="{Binding GraphHealth}" Command="{Binding OpenLogsCommand}">
+                                    <Button.ToolTip><Binding Path="GraphStatus" Converter="{StaticResource StatusTooltipConverter}"/></Button.ToolTip>
+                                    <AutomationProperties.Name><Binding Path="GraphStatus" StringFormat="{loc:Text GraphStatusName}"/></AutomationProperties.Name>
+                                </Button>
+                                <Button x:Name="GraphConnectButton" Content="{loc:Text GraphConnect}" Command="{Binding ConnectCommand}"
+                                        Style="{StaticResource PrimaryButton}" Margin="8,0,0,0" Padding="10,5"
+                                        Visibility="{Binding ShowGraphConnect, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+                            </StackPanel>
+                            <TextBlock Text="{loc:Text GraphHelp}"
+                                       Foreground="{DynamicResource MutedBrush}" TextWrapping="Wrap" Margin="0,4,0,8"/>
+                            <Label Content="{loc:Text ClientId}" Target="{Binding ElementName=ClientIdInput}" Padding="0,0,0,3"/>
+                            <TextBox x:Name="ClientIdInput" Text="{Binding ClientId, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,8"/>
+                            <Label Content="{loc:Text TenantId}" Target="{Binding ElementName=TenantIdInput}" Padding="0,0,0,3"/>
+                            <TextBox x:Name="TenantIdInput" Text="{Binding TenantId, UpdateSourceTrigger=PropertyChanged}"/>
+                            <Border Height="1" Background="{DynamicResource BorderBrush}" Margin="0,14,0,14"/>
+                            <StackPanel Orientation="Horizontal">
+                                <CheckBox x:Name="OutlookEnabledInput" Content="{loc:Text UseOutlook}" FontWeight="SemiBold" IsChecked="{Binding OutlookClassicEnabled}"/>
+                                <Button Style="{StaticResource SourceIndicator}" Tag="{Binding OutlookHealth}" Command="{Binding OpenLogsCommand}">
+                                    <Button.ToolTip><Binding Path="OutlookStatus" Converter="{StaticResource StatusTooltipConverter}"/></Button.ToolTip>
+                                    <AutomationProperties.Name><Binding Path="OutlookStatus" StringFormat="{loc:Text OutlookStatusName}"/></AutomationProperties.Name>
+                                </Button>
+                            </StackPanel>
+                            <Border Height="1" Background="{DynamicResource BorderBrush}" Margin="0,14,0,14"/>
+                            <TextBlock Text="{loc:Text IcsCalendars}" FontWeight="SemiBold"/>
+                            <TextBlock Text="{loc:Text IcsLinks}" Margin="0,6,0,3"/>
+                            <ItemsControl x:Name="IcsLinksList" ItemsSource="{Binding IcsLinks}" ItemTemplate="{StaticResource CalendarLinkTemplate}" Tag="{Binding RemoveIcsLinkCommand}"/>
+                            <Button x:Name="AddIcsButton" Content="{loc:Text AddIcs}" Command="{Binding AddIcsLinkCommand}" HorizontalAlignment="Left" Padding="10,5" Margin="0,4,0,0"/>
+                            <TextBlock Text="{loc:Text IcsHelp}"
+                                       Foreground="{DynamicResource MutedBrush}" TextWrapping="Wrap" Margin="0,5,0,10"/>
+                            <TextBlock Text="{loc:Text IcsFormatHelp}"
+                                       Foreground="{DynamicResource MutedBrush}" TextWrapping="Wrap"/>
+                            <Border Height="1" Background="{DynamicResource BorderBrush}" Margin="0,14,0,14"/>
+                            <TextBlock Text="{loc:Text GoogleCalendar}" FontWeight="SemiBold"/>
+                            <TextBlock Text="{loc:Text GoogleAddresses}" Margin="0,6,0,3"/>
+                            <ItemsControl x:Name="GoogleLinksList" ItemsSource="{Binding GoogleLinks}" ItemTemplate="{StaticResource CalendarLinkTemplate}" Tag="{Binding RemoveGoogleLinkCommand}"/>
+                            <Button x:Name="AddGoogleButton" Content="{loc:Text AddGoogle}" Command="{Binding AddGoogleLinkCommand}" HorizontalAlignment="Left" Padding="10,5" Margin="0,4,0,0"/>
+                            <TextBlock Text="{loc:Text GoogleHelp}"
+                                       Foreground="{DynamicResource MutedBrush}" TextWrapping="Wrap" Margin="0,5,0,10"/>
+                            <Button Content="{loc:Text SaveSources}" Command="{Binding SaveSourcesCommand}"
+                                    HorizontalAlignment="Left" Style="{StaticResource PrimaryButton}"/>
+                            <TextBlock Text="{Binding SourcesMessage}" TextWrapping="Wrap" Margin="0,8,0,0"/>
+                        </StackPanel>
+                    </ScrollViewer>
+                    </Grid>
+                </Expander>
+            </Border>
+            <Border Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}"
+                    BorderThickness="1" CornerRadius="6" Padding="14,12" Margin="0,0,0,8">
+                <Expander x:Name="ConfigurationExpander" Header="{loc:Text Settings}" ExpandDirection="Up"
+                          Foreground="{DynamicResource TextBrush}" FontWeight="SemiBold">
+                    <Grid>
+                        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                        <Thumb x:Name="ConfigurationResizeThumb" Style="{StaticResource PanelResizeHandle}"
+                               DragDelta="PanelResizeThumb_DragDelta" KeyDown="PanelResizeThumb_KeyDown"
+                               AutomationProperties.Name="{loc:Text ResizeSettingsName}"/>
+                    <ScrollViewer x:Name="ConfigurationScroll" Grid.Row="1" Height="180"
+                                  VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" FontWeight="Normal">
+                        <StackPanel Margin="0,0,8,12">
+                            <WrapPanel>
+                                <CheckBox x:Name="PlaySoundCheckBox" Content="{loc:Text PlaySound}" IsChecked="{Binding PlaySound}" Margin="0,0,24,8"/>
+                                <CheckBox x:Name="StartWithWindowsCheckBox" Content="{loc:Text StartWithWindows}" IsChecked="{Binding StartWithWindows}" Margin="0,0,24,8"/>
+                                <CheckBox x:Name="DarkThemeCheckBox" Content="{loc:Text DarkTheme}" IsChecked="{Binding IsDarkTheme}" Margin="0,0,0,8"/>
+                            </WrapPanel>
+                            <Label Content="{loc:Text Language}" Target="{Binding ElementName=LanguageInput}" Padding="0,4,0,3"/>
+                            <ComboBox x:Name="LanguageInput" SelectedValuePath="Tag" SelectedValue="{Binding Language}" HorizontalAlignment="Left" MinWidth="130">
+                                <ComboBoxItem Content="Français" Tag="fr"/>
+                                <ComboBoxItem Content="English" Tag="en"/>
+                            </ComboBox>
+                            <TextBlock Text="{Binding LanguageMessage}" TextWrapping="Wrap" Margin="0,4,0,0" AutomationProperties.LiveSetting="Polite"/>
+                            <Label Content="{loc:Text ReminderOffsets}" Target="{Binding ElementName=ReminderMinutesInput}" Padding="0,4,0,3"/>
+                            <TextBox x:Name="ReminderMinutesInput" Text="{Binding ReminderMinutes, UpdateSourceTrigger=PropertyChanged}"/>
+                            <TextBlock Text="{loc:Text ReminderHelp}"
+                                       Foreground="{DynamicResource MutedBrush}" TextWrapping="Wrap" Margin="0,8,0,8"/>
+                            <Button x:Name="SaveReminderSettingsButton" Content="{loc:Text SaveReminders}" Command="{Binding SaveReminderSettingsCommand}"
+                                    HorizontalAlignment="Left" Style="{StaticResource PrimaryButton}"/>
+                            <TextBlock Text="{Binding ReminderSettingsMessage}" TextWrapping="Wrap" Margin="0,8,0,0" AutomationProperties.LiveSetting="Polite"/>
+                        </StackPanel>
+                    </ScrollViewer>
+                    </Grid>
+                </Expander>
+            </Border>
+            <TextBlock x:Name="TrayHint" Text="{loc:Text TrayHint}"
+                       Foreground="{DynamicResource MutedBrush}" Margin="0,4,0,0" TextWrapping="Wrap"/>
+            <TextBlock x:Name="StatusText" Text="{Binding Status}" Foreground="{DynamicResource MutedBrush}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+        </StackPanel>
+    </Grid>
+</Window>

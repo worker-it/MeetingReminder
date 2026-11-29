@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Remove" xml:space="preserve"><value>Remove</value></data>
+  <data name="RemoveTooltip" xml:space="preserve"><value>Remove this link after saving</value></data>
+  <data name="StatusTooltip" xml:space="preserve"><value>{0} Click to open logs.</value></data>
+  <data name="LinkStatusName" xml:space="preserve"><value>Link status: {0} Open logs</value></data>
+  <data name="GraphStatusName" xml:space="preserve"><value>Microsoft Graph status: {0} Open logs</value></data>
+  <data name="OutlookStatusName" xml:space="preserve"><value>Classic Outlook status: {0} Open logs</value></data>
+  <data name="HiddenCalendarLink" xml:space="preserve"><value>Hidden HTTPS calendar link</value></data>
+  <data name="Tagline" xml:space="preserve"><value>Never miss a meeting.</value></data>
+  <data name="Logs" xml:space="preserve"><value>Logs</value></data>
+  <data name="LogsTooltip" xml:space="preserve"><value>Open the logs folder</value></data>
+  <data name="Refresh" xml:space="preserve"><value>Refresh</value></data>
+  <data name="RefreshTooltip" xml:space="preserve"><value>Refresh calendars using saved sources</value></data>
+  <data name="Upcoming" xml:space="preserve"><value>Upcoming</value></data>
+  <data name="UpcomingEmpty" xml:space="preserve"><value>Upcoming meetings will appear here.</value></data>
+  <data name="CalendarConnections" xml:space="preserve"><value>Calendar connections</value></data>
+  <data name="ResizeTooltip" xml:space="preserve"><value>Drag or use the up and down arrow keys to adjust the height</value></data>
+  <data name="ScrollUp" xml:space="preserve"><value>Scroll up</value></data>
+  <data name="ScrollDown" xml:space="preserve"><value>Scroll down</value></data>
+  <data name="ScrollLeft" xml:space="preserve"><value>Scroll left</value></data>
+  <data name="ScrollRight" xml:space="preserve"><value>Scroll right</value></data>
+  <data name="ResizeSourcesName" xml:space="preserve"><value>Adjust the calendar connections height with the up and down arrow keys</value></data>
+  <data name="ResizeSettingsName" xml:space="preserve"><value>Adjust the settings height with the up and down arrow keys</value></data>
+  <data name="GraphConnect" xml:space="preserve"><value>Connect a Microsoft account</value></data>
+  <data name="GraphHelp" xml:space="preserve"><value>Enter and save your app registration identifiers. Connect your account if needed.</value></data>
+  <data name="ClientId" xml:space="preserve"><value>Application (client) ID</value></data>
+  <data name="TenantId" xml:space="preserve"><value>Tenant ID or domain</value></data>
+  <data name="UseOutlook" xml:space="preserve"><value>Use classic Outlook</value></data>
+  <data name="IcsCalendars" xml:space="preserve"><value>ICS calendars</value></data>
+  <data name="IcsLinks" xml:space="preserve"><value>HTTPS ICS links</value></data>
+  <data name="AddIcs" xml:space="preserve"><value>Add ICS link</value></data>
+  <data name="IcsHelp" xml:space="preserve"><value>These confidential links are hidden and encrypted for your Windows account. Save before refreshing.</value></data>
+  <data name="IcsFormatHelp" xml:space="preserve"><value>HTML pages are not supported; use a calendar link in ICS format.</value></data>
+  <data name="GoogleCalendar" xml:space="preserve"><value>Google Calendar</value></data>
+  <data name="GoogleAddresses" xml:space="preserve"><value>Google secret iCal addresses</value></data>
+  <data name="AddGoogle" xml:space="preserve"><value>Add Google link</value></data>
+  <data name="GoogleHelp" xml:space="preserve"><value>Read-only. These secret addresses are hidden and encrypted for your Windows account.</value></data>
+  <data name="SaveSources" xml:space="preserve"><value>Save sources</value></data>
+  <data name="Settings" xml:space="preserve"><value>Settings</value></data>
+  <data name="PlaySound" xml:space="preserve"><value>Play a sound</value></data>
+  <data name="StartWithWindows" xml:space="preserve"><value>Start with Windows</value></data>
+  <data name="DarkTheme" xml:space="preserve"><value>Dark theme</value></data>
+  <data name="Language" xml:space="preserve"><value>Language</value></data>
+  <data name="LanguageRestart" xml:space="preserve"><value>To apply the language, exit from the notification area and restart the app.</value></data>
+  <data name="LanguageSaveError" xml:space="preserve"><value>Unable to save the language. Check the permissions on the settings folder.</value></data>
+  <data name="ReminderOffsets" xml:space="preserve"><value>Reminder offsets (minutes, separated by commas)</value></data>
+  <data name="ReminderHelp" xml:space="preserve"><value>15: 15 minutes before; 0: at the start; -5: 5 minutes after. Meetings are retrieved up to two hours ahead; reminders stop when the meeting ends.</value></data>
+  <data name="SaveReminders" xml:space="preserve"><value>Save reminders</value></data>
+  <data name="TrayHint" xml:space="preserve"><value>Close this window to keep the app running in the notification area.</value></data>
+  <data name="ReminderTitle" xml:space="preserve"><value>Meeting reminder</value></data>
+  <data name="JoinTeams" xml:space="preserve"><value>Join Teams</value></data>
+  <data name="Snooze" xml:space="preserve"><value>Snooze</value></data>
+  <data name="SnoozeHelp" xml:space="preserve"><value>Choose how long to snooze</value></data>
+  <data name="SnoozeMinute" xml:space="preserve"><value>1 minute</value></data>
+  <data name="SnoozeTwoMinutes" xml:space="preserve"><value>2 minutes</value></data>
+  <data name="SnoozeFiveMinutes" xml:space="preserve"><value>5 minutes</value></data>
+  <data name="SnoozeTenMinutes" xml:space="preserve"><value>10 minutes</value></data>
+  <data name="SnoozeFifteenMinutes" xml:space="preserve"><value>15 minutes</value></data>
+  <data name="Dismiss" xml:space="preserve"><value>Dismiss</value></data>
+  <data name="AlreadyRunning" xml:space="preserve"><value>Meeting Reminder is already running. Open it from the notification area.</value></data>
+  <data name="Open" xml:space="preserve"><value>Open</value></data>
+  <data name="PauseThirty" xml:space="preserve"><value>Pause reminders for 30 minutes</value></data>
+  <data name="Exit" xml:space="preserve"><value>Exit</value></data>
+  <data name="StartupFailed" xml:space="preserve"><value>Unable to start Meeting Reminder: {0}</value></data>
+  <data name="LinkWaitingSave" xml:space="preserve"><value>Waiting to be saved and checked.</value></data>
+  <data name="LinkChanged" xml:space="preserve"><value>Link changed: save before checking.</value></data>
+  <data name="StartsIn" xml:space="preserve"><value>Starts in {0} min</value></data>
+  <data name="StartedAt" xml:space="preserve"><value>Started at {0:t}</value></data>
+  <data name="TeamsError" xml:space="preserve"><value>Unable to open the Teams link.</value></data>
+  <data name="DismissError" xml:space="preserve"><value>Unable to save the dismissal. Try again.</value></data>
+  <data name="LoadingCalendars" xml:space="preserve"><value>Loading calendars...</value></data>
+  <data name="Waiting" xml:space="preserve"><value>Waiting to be checked</value></data>
+  <data name="WaitingPeriod" xml:space="preserve"><value>Waiting to be checked.</value></data>
+  <data name="EnterWholeNumbers" xml:space="preserve"><value>Enter whole numbers separated by commas.</value></data>
+  <data name="RemindersSaved" xml:space="preserve"><value>Reminder settings saved.</value></data>
+  <data name="RemindersSaveError" xml:space="preserve"><value>Unable to save reminders. Check the permissions on the settings folder.</value></data>
+  <data name="SourcesSaved" xml:space="preserve"><value>Settings saved. Refreshing calendars.</value></data>
+  <data name="SettingsSaveError" xml:space="preserve"><value>Unable to save settings. Check the permissions on the settings folder.</value></data>
+  <data name="OneLinkPerLine" xml:space="preserve"><value>Enter one link per line.</value></data>
+  <data name="RefreshQueued" xml:space="preserve"><value>Refresh requested; waiting for the current read to finish.</value></data>
+  <data name="Refreshing" xml:space="preserve"><value>Refreshing calendars.</value></data>
+  <data name="SettingChanged" xml:space="preserve"><value>Setting changed: save before checking.</value></data>
+  <data name="SettingsChanged" xml:space="preserve"><value>Settings changed: save before checking.</value></data>
+  <data name="LogsError" xml:space="preserve"><value>Unable to open the logs folder.</value></data>
+  <data name="SettingsError" xml:space="preserve"><value>Unable to save settings.</value></data>
+  <data name="StartupSettingError" xml:space="preserve"><value>Unable to change Windows startup: {0}</value></data>
+  <data name="ThemeError" xml:space="preserve"><value>Unable to change the theme. Check your settings.</value></data>
+  <data name="SignedIn" xml:space="preserve"><value>Signed in; checking the calendar.</value></data>
+  <data name="SignInError" xml:space="preserve"><value>Unable to sign in to the Microsoft account. Check the logs and try again.</value></data>
+  <data name="Paused" xml:space="preserve"><value>Reminders paused until {0:t}.</value></data>
+  <data name="PausedSummary" xml:space="preserve"><value>Reminders paused until {0:t}. {1}.</value></data>
+  <data name="NoSources" xml:space="preserve"><value>No sources configured</value></data>
+  <data name="SourcesUnavailable" xml:space="preserve"><value>Some sources are unavailable</value></data>
+  <data name="SourcesRefreshed" xml:space="preserve"><value>Sources refreshed</value></data>
+  <data name="RefreshError" xml:space="preserve"><value>Unable to refresh. Check the logs; retrying in one minute.</value></data>
+  <data name="ReminderDisplayError" xml:space="preserve"><value>Unable to display a reminder. Check the logs.</value></data>
+  <data name="ConfigEmpty" xml:space="preserve"><value>Configuration is empty.</value></data>
+  <data name="InvalidOffsets" xml:space="preserve"><value>The reminder offsets are invalid.</value></data>
+  <data name="InvalidEncryptedConfig" xml:space="preserve"><value>The encrypted link configuration is incomplete or unsupported.</value></data>
+  <data name="DuplicateLinks" xml:space="preserve"><value>The configuration contains duplicate links and cannot be loaded.</value></data>
+  <data name="OffsetRange" xml:space="preserve"><value>Enter whole numbers between -5,256,000 and 5,256,000 minutes.</value></data>
+  <data name="InvalidClient" xml:space="preserve"><value>Enter a valid application ID and tenant ID, or leave both fields blank.</value></data>
+  <data name="InvalidTenant" xml:space="preserve"><value>Enter a valid tenant ID or domain name.</value></data>
+  <data name="InvalidIcsLink" xml:space="preserve"><value>Each ICS link must be an HTTPS address without embedded credentials.</value></data>
+  <data name="DecryptError" xml:space="preserve"><value>Unable to decrypt the links: use the Windows account that saved them or restore the configuration.</value></data>
+  <data name="InvalidLanguage" xml:space="preserve"><value>The configured language is unsupported.</value></data>
+  <data name="NotConfigured" xml:space="preserve"><value>Not configured</value></data>
+  <data name="ReadSucceeded" xml:space="preserve"><value>Read succeeded</value></data>
+  <data name="ReadSucceededPeriod" xml:space="preserve"><value>Read succeeded.</value></data>
+  <data name="LinksUnavailable" xml:space="preserve"><value>One or more links are unavailable</value></data>
+  <data name="SignInRequired" xml:space="preserve"><value>Sign-in required - use Connect a Microsoft account.</value></data>
+  <data name="MailboxUnavailable" xml:space="preserve"><value>Exchange mailbox is inactive, deleted, or hosted on-premises.</value></data>
+  <data name="NetworkError" xml:space="preserve"><value>Network error: check your connection.</value></data>
+  <data name="Unavailable" xml:space="preserve"><value>Unavailable - check the logs.</value></data>
+  <data name="InvalidHttps" xml:space="preserve"><value>Invalid HTTPS address.</value></data>
+  <data name="LinkResult" xml:space="preserve"><value>Link {0}: {1}</value></data>
+  <data name="HttpResponse" xml:space="preserve"><value>HTTP response {0}.</value></data>
+  <data name="FeedTooLarge" xml:space="preserve"><value>Feed exceeds 10 MB.</value></data>
+  <data name="DownloadTimeout" xml:space="preserve"><value>Download timed out.</value></data>
+  <data name="DownloadNetworkError" xml:space="preserve"><value>Network error while downloading.</value></data>
+  <data name="InvalidFeed" xml:space="preserve"><value>Unable to read the ICS feed; check its format.</value></data>
+  <data name="NoSubject" xml:space="preserve"><value>(No subject)</value></data>
+  <data name="StartupRegistryError" xml:space="preserve"><value>Cannot open the Windows startup registry key.</value></data>
+  <data name="ExecutablePathError" xml:space="preserve"><value>Cannot determine the executable path.</value></data>
+  <data name="PublishedExecutableRequired" xml:space="preserve"><value>Run the published executable to enable startup.</value></data>
+  <data name="ReminderStateEmpty" xml:space="preserve"><value>Reminder state is empty.</value></data>
+</root>

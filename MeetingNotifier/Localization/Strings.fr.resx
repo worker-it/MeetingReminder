@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Remove" xml:space="preserve"><value>Retirer</value></data>
+  <data name="RemoveTooltip" xml:space="preserve"><value>Retirer ce lien après l'enregistrement</value></data>
+  <data name="StatusTooltip" xml:space="preserve"><value>{0} Cliquez pour ouvrir les journaux.</value></data>
+  <data name="LinkStatusName" xml:space="preserve"><value>État du lien : {0} Ouvrir les journaux</value></data>
+  <data name="GraphStatusName" xml:space="preserve"><value>État Microsoft Graph : {0} Ouvrir les journaux</value></data>
+  <data name="OutlookStatusName" xml:space="preserve"><value>État Outlook classique : {0} Ouvrir les journaux</value></data>
+  <data name="HiddenCalendarLink" xml:space="preserve"><value>Lien de calendrier HTTPS masqué</value></data>
+  <data name="Tagline" xml:space="preserve"><value>Vos réunions, impossibles à manquer.</value></data>
+  <data name="Logs" xml:space="preserve"><value>Journaux</value></data>
+  <data name="LogsTooltip" xml:space="preserve"><value>Ouvrir le dossier des journaux</value></data>
+  <data name="Refresh" xml:space="preserve"><value>Actualiser</value></data>
+  <data name="RefreshTooltip" xml:space="preserve"><value>Actualiser les calendriers avec les sources enregistrées</value></data>
+  <data name="Upcoming" xml:space="preserve"><value>À venir</value></data>
+  <data name="UpcomingEmpty" xml:space="preserve"><value>Les réunions à venir apparaîtront ici.</value></data>
+  <data name="CalendarConnections" xml:space="preserve"><value>Connexions des calendriers</value></data>
+  <data name="ResizeTooltip" xml:space="preserve"><value>Glisser ou utiliser les flèches haut et bas pour ajuster la hauteur</value></data>
+  <data name="ScrollUp" xml:space="preserve"><value>Défiler vers le haut</value></data>
+  <data name="ScrollDown" xml:space="preserve"><value>Défiler vers le bas</value></data>
+  <data name="ScrollLeft" xml:space="preserve"><value>Défiler vers la gauche</value></data>
+  <data name="ScrollRight" xml:space="preserve"><value>Défiler vers la droite</value></data>
+  <data name="ResizeSourcesName" xml:space="preserve"><value>Ajuster la hauteur des connexions des calendriers avec les flèches haut et bas</value></data>
+  <data name="ResizeSettingsName" xml:space="preserve"><value>Ajuster la hauteur de la configuration avec les flèches haut et bas</value></data>
+  <data name="GraphConnect" xml:space="preserve"><value>Connecter un compte Microsoft</value></data>
+  <data name="GraphHelp" xml:space="preserve"><value>Renseignez et enregistrez les identifiants de votre inscription d'application. Connectez votre compte si nécessaire.</value></data>
+  <data name="ClientId" xml:space="preserve"><value>ID d'application (client)</value></data>
+  <data name="TenantId" xml:space="preserve"><value>ID ou domaine du tenant</value></data>
+  <data name="UseOutlook" xml:space="preserve"><value>Utiliser Outlook classique</value></data>
+  <data name="IcsCalendars" xml:space="preserve"><value>Calendriers ICS</value></data>
+  <data name="IcsLinks" xml:space="preserve"><value>Liens ICS HTTPS</value></data>
+  <data name="AddIcs" xml:space="preserve"><value>Ajouter un lien ICS</value></data>
+  <data name="IcsHelp" xml:space="preserve"><value>Ces liens confidentiels sont masqués et chiffrés pour votre compte Windows. Enregistrez avant d'actualiser.</value></data>
+  <data name="IcsFormatHelp" xml:space="preserve"><value>Les pages HTML ne sont pas prises en charge ; utilisez un lien de calendrier au format ICS.</value></data>
+  <data name="GoogleCalendar" xml:space="preserve"><value>Google Agenda</value></data>
+  <data name="GoogleAddresses" xml:space="preserve"><value>Adresses secrètes iCal Google</value></data>
+  <data name="AddGoogle" xml:space="preserve"><value>Ajouter un lien Google</value></data>
+  <data name="GoogleHelp" xml:space="preserve"><value>Lecture seule. Ces adresses secrètes sont masquées et chiffrées pour votre compte Windows.</value></data>
+  <data name="SaveSources" xml:space="preserve"><value>Enregistrer les sources</value></data>
+  <data name="Settings" xml:space="preserve"><value>Configuration</value></data>
+  <data name="PlaySound" xml:space="preserve"><value>Jouer un son</value></data>
+  <data name="StartWithWindows" xml:space="preserve"><value>Démarrer avec Windows</value></data>
+  <data name="DarkTheme" xml:space="preserve"><value>Thème sombre</value></data>
+  <data name="Language" xml:space="preserve"><value>Langue</value></data>
+  <data name="LanguageRestart" xml:space="preserve"><value>Pour appliquer la langue, quittez depuis la zone de notification puis relancez l'application.</value></data>
+  <data name="LanguageSaveError" xml:space="preserve"><value>Impossible d'enregistrer la langue. Vérifiez les permissions du dossier de configuration.</value></data>
+  <data name="ReminderOffsets" xml:space="preserve"><value>Délais des rappels (minutes, séparées par des virgules)</value></data>
+  <data name="ReminderHelp" xml:space="preserve"><value>15 : 15 minutes avant ; 0 : au début ; -5 : 5 minutes après. Recherche jusqu'à deux heures avant ; rappels jusqu'à la fin de la réunion.</value></data>
+  <data name="SaveReminders" xml:space="preserve"><value>Enregistrer les rappels</value></data>
+  <data name="TrayHint" xml:space="preserve"><value>Fermez cette fenêtre pour continuer dans la zone de notification.</value></data>
+  <data name="ReminderTitle" xml:space="preserve"><value>Rappel de réunion</value></data>
+  <data name="JoinTeams" xml:space="preserve"><value>Rejoindre Teams</value></data>
+  <data name="Snooze" xml:space="preserve"><value>Reporter</value></data>
+  <data name="SnoozeHelp" xml:space="preserve"><value>Choisir la durée du report</value></data>
+  <data name="SnoozeMinute" xml:space="preserve"><value>1 minute</value></data>
+  <data name="SnoozeTwoMinutes" xml:space="preserve"><value>2 minutes</value></data>
+  <data name="SnoozeFiveMinutes" xml:space="preserve"><value>5 minutes</value></data>
+  <data name="SnoozeTenMinutes" xml:space="preserve"><value>10 minutes</value></data>
+  <data name="SnoozeFifteenMinutes" xml:space="preserve"><value>15 minutes</value></data>
+  <data name="Dismiss" xml:space="preserve"><value>Acquitter</value></data>
+  <data name="AlreadyRunning" xml:space="preserve"><value>Meeting Reminder est déjà en cours d'exécution. Ouvrez-le depuis la zone de notification.</value></data>
+  <data name="Open" xml:space="preserve"><value>Ouvrir</value></data>
+  <data name="PauseThirty" xml:space="preserve"><value>Suspendre les rappels pendant 30 minutes</value></data>
+  <data name="Exit" xml:space="preserve"><value>Quitter</value></data>
+  <data name="StartupFailed" xml:space="preserve"><value>Impossible de démarrer Meeting Reminder : {0}</value></data>
+  <data name="LinkWaitingSave" xml:space="preserve"><value>En attente d'enregistrement et de vérification.</value></data>
+  <data name="LinkChanged" xml:space="preserve"><value>Lien modifié : enregistrez avant de vérifier.</value></data>
+  <data name="StartsIn" xml:space="preserve"><value>Commence dans {0} min</value></data>
+  <data name="StartedAt" xml:space="preserve"><value>Commencée à {0:t}</value></data>
+  <data name="TeamsError" xml:space="preserve"><value>Impossible d'ouvrir le lien Teams.</value></data>
+  <data name="DismissError" xml:space="preserve"><value>Impossible d'enregistrer l'acquittement. Réessayez.</value></data>
+  <data name="LoadingCalendars" xml:space="preserve"><value>Chargement du calendrier…</value></data>
+  <data name="Waiting" xml:space="preserve"><value>En attente de vérification</value></data>
+  <data name="WaitingPeriod" xml:space="preserve"><value>En attente de vérification.</value></data>
+  <data name="EnterWholeNumbers" xml:space="preserve"><value>Entrez des nombres entiers séparés par des virgules.</value></data>
+  <data name="RemindersSaved" xml:space="preserve"><value>Paramètres de rappel enregistrés.</value></data>
+  <data name="RemindersSaveError" xml:space="preserve"><value>Impossible d'enregistrer les rappels. Vérifiez les permissions du dossier de configuration.</value></data>
+  <data name="SourcesSaved" xml:space="preserve"><value>Paramètres enregistrés. Actualisation du calendrier en cours.</value></data>
+  <data name="SettingsSaveError" xml:space="preserve"><value>Impossible d'enregistrer les paramètres. Vérifiez les permissions du dossier de configuration.</value></data>
+  <data name="OneLinkPerLine" xml:space="preserve"><value>Indiquez un seul lien par ligne.</value></data>
+  <data name="RefreshQueued" xml:space="preserve"><value>Actualisation demandée ; attente de la lecture en cours.</value></data>
+  <data name="Refreshing" xml:space="preserve"><value>Actualisation du calendrier en cours.</value></data>
+  <data name="SettingChanged" xml:space="preserve"><value>Paramètre modifié : enregistrez avant de vérifier.</value></data>
+  <data name="SettingsChanged" xml:space="preserve"><value>Paramètres modifiés : enregistrez avant de vérifier.</value></data>
+  <data name="LogsError" xml:space="preserve"><value>Impossible d'ouvrir le dossier des journaux.</value></data>
+  <data name="SettingsError" xml:space="preserve"><value>Impossible d'enregistrer la configuration.</value></data>
+  <data name="StartupSettingError" xml:space="preserve"><value>Impossible de modifier le démarrage Windows : {0}</value></data>
+  <data name="ThemeError" xml:space="preserve"><value>Impossible de modifier le thème. Vérifiez la configuration.</value></data>
+  <data name="SignedIn" xml:space="preserve"><value>Connexion réussie ; vérification du calendrier en cours.</value></data>
+  <data name="SignInError" xml:space="preserve"><value>Connexion au compte Microsoft impossible ; consultez les journaux et réessayez.</value></data>
+  <data name="Paused" xml:space="preserve"><value>Rappels en pause jusqu'à {0:t}.</value></data>
+  <data name="PausedSummary" xml:space="preserve"><value>Rappels en pause jusqu'à {0:t}. {1}.</value></data>
+  <data name="NoSources" xml:space="preserve"><value>Aucune source configurée</value></data>
+  <data name="SourcesUnavailable" xml:space="preserve"><value>Certaines sources sont indisponibles</value></data>
+  <data name="SourcesRefreshed" xml:space="preserve"><value>Sources actualisées</value></data>
+  <data name="RefreshError" xml:space="preserve"><value>Actualisation impossible. Consultez les journaux ; nouvel essai dans une minute.</value></data>
+  <data name="ReminderDisplayError" xml:space="preserve"><value>Impossible d'afficher un rappel. Consultez les journaux.</value></data>
+  <data name="ConfigEmpty" xml:space="preserve"><value>La configuration est vide.</value></data>
+  <data name="InvalidOffsets" xml:space="preserve"><value>Les délais de rappel sont invalides.</value></data>
+  <data name="InvalidEncryptedConfig" xml:space="preserve"><value>La configuration des liens chiffrés est incomplète ou non prise en charge.</value></data>
+  <data name="DuplicateLinks" xml:space="preserve"><value>La configuration contient des liens en double et ne peut pas être chargée.</value></data>
+  <data name="OffsetRange" xml:space="preserve"><value>Indiquez des nombres entiers entre -5 256 000 et 5 256 000 minutes.</value></data>
+  <data name="InvalidClient" xml:space="preserve"><value>Indiquez un ID d'application valide et un ID de tenant, ou laissez les deux champs vides.</value></data>
+  <data name="InvalidTenant" xml:space="preserve"><value>Indiquez un ID de tenant ou un nom de domaine valide.</value></data>
+  <data name="InvalidIcsLink" xml:space="preserve"><value>Chaque lien ICS doit être une adresse HTTPS sans identifiants intégrés.</value></data>
+  <data name="DecryptError" xml:space="preserve"><value>Impossible de déchiffrer les liens : utilisez le compte Windows qui les a enregistrés ou restaurez la configuration.</value></data>
+  <data name="InvalidLanguage" xml:space="preserve"><value>La langue configurée n'est pas prise en charge.</value></data>
+  <data name="NotConfigured" xml:space="preserve"><value>Non configuré</value></data>
+  <data name="ReadSucceeded" xml:space="preserve"><value>Lecture réussie</value></data>
+  <data name="ReadSucceededPeriod" xml:space="preserve"><value>Lecture réussie.</value></data>
+  <data name="LinksUnavailable" xml:space="preserve"><value>Un ou plusieurs liens sont indisponibles</value></data>
+  <data name="SignInRequired" xml:space="preserve"><value>Connexion requise — utilisez Connecter un compte Microsoft.</value></data>
+  <data name="MailboxUnavailable" xml:space="preserve"><value>Boîte Exchange inactive, supprimée ou hébergée sur site.</value></data>
+  <data name="NetworkError" xml:space="preserve"><value>Erreur réseau : vérifiez votre connexion.</value></data>
+  <data name="Unavailable" xml:space="preserve"><value>Indisponible — consultez les journaux.</value></data>
+  <data name="InvalidHttps" xml:space="preserve"><value>Adresse HTTPS invalide.</value></data>
+  <data name="LinkResult" xml:space="preserve"><value>Lien {0} : {1}</value></data>
+  <data name="HttpResponse" xml:space="preserve"><value>Réponse HTTP {0}.</value></data>
+  <data name="FeedTooLarge" xml:space="preserve"><value>Flux supérieur à 10 Mo.</value></data>
+  <data name="DownloadTimeout" xml:space="preserve"><value>Délai de téléchargement dépassé.</value></data>
+  <data name="DownloadNetworkError" xml:space="preserve"><value>Erreur réseau lors du téléchargement.</value></data>
+  <data name="InvalidFeed" xml:space="preserve"><value>Impossible de lire le flux ICS ; vérifiez son format.</value></data>
+  <data name="NoSubject" xml:space="preserve"><value>(Sans objet)</value></data>
+  <data name="StartupRegistryError" xml:space="preserve"><value>Impossible d'ouvrir la clé de registre de démarrage Windows.</value></data>
+  <data name="ExecutablePathError" xml:space="preserve"><value>Impossible de déterminer le chemin de l'exécutable.</value></data>
+  <data name="PublishedExecutableRequired" xml:space="preserve"><value>Exécutez l'application publiée pour activer le démarrage automatique.</value></data>
+  <data name="ReminderStateEmpty" xml:space="preserve"><value>L'état des rappels est vide.</value></data>
+</root>

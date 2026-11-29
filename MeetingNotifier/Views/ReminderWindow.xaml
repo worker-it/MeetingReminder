@@ -1,0 +1,42 @@
+<Window x:Class="MeetingNotifier.Views.ReminderWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="clr-namespace:MeetingNotifier.Localization"
+        xmlns:sys="clr-namespace:System;assembly=System.Runtime"
+        Title="{loc:Text ReminderTitle}" Icon="../Assets/MeetingReminder.ico" Width="520" SizeToContent="Height" MinWidth="400"
+        Topmost="True" WindowStartupLocation="CenterScreen" Background="{DynamicResource WindowBrush}"
+        Foreground="{DynamicResource TextBrush}" FontFamily="Segoe UI" FontSize="13" ResizeMode="CanMinimize">
+    <StackPanel Margin="30">
+        <TextBlock Text="{loc:Text ReminderTitle}" FontSize="24" FontWeight="SemiBold"/>
+        <Border Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}"
+                BorderThickness="1" CornerRadius="6" Padding="16" Margin="0,20,0,20">
+            <StackPanel>
+                <TextBlock Text="{Binding Subject}" FontSize="20" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                <TextBlock Text="{Binding Timing}" Foreground="{DynamicResource AccentBrush}" FontSize="16" Margin="0,6,0,0"/>
+            </StackPanel>
+        </Border>
+        <TextBlock Text="{Binding Error}" Foreground="{DynamicResource ErrorBrush}" TextWrapping="Wrap" Margin="0,0,0,10"/>
+        <WrapPanel>
+            <Button Content="{loc:Text JoinTeams}" Command="{Binding JoinCommand}" IsEnabled="{Binding HasTeamsLink}"
+                    Style="{StaticResource PrimaryButton}" Margin="0,0,8,8"/>
+            <Button x:Name="SnoozeButton" Click="SnoozeButton_Click" Margin="0,0,8,8"
+                    AutomationProperties.Name="{loc:Text Snooze}" AutomationProperties.HelpText="{loc:Text SnoozeHelp}">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="{loc:Text Snooze}"/>
+                    <Path Data="M 0 0 L 8 0 4 4 Z" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                          Width="8" Height="4" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                </StackPanel>
+                <Button.ContextMenu>
+                    <ContextMenu Placement="Bottom">
+                        <MenuItem Header="{loc:Text SnoozeMinute}" Command="{Binding PlacementTarget.DataContext.SnoozeCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"><MenuItem.CommandParameter><sys:Int32>1</sys:Int32></MenuItem.CommandParameter></MenuItem>
+                        <MenuItem Header="{loc:Text SnoozeTwoMinutes}" Command="{Binding PlacementTarget.DataContext.SnoozeCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"><MenuItem.CommandParameter><sys:Int32>2</sys:Int32></MenuItem.CommandParameter></MenuItem>
+                        <MenuItem Header="{loc:Text SnoozeFiveMinutes}" Command="{Binding PlacementTarget.DataContext.SnoozeCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"><MenuItem.CommandParameter><sys:Int32>5</sys:Int32></MenuItem.CommandParameter></MenuItem>
+                        <MenuItem Header="{loc:Text SnoozeTenMinutes}" Command="{Binding PlacementTarget.DataContext.SnoozeCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"><MenuItem.CommandParameter><sys:Int32>10</sys:Int32></MenuItem.CommandParameter></MenuItem>
+                        <MenuItem Header="{loc:Text SnoozeFifteenMinutes}" Command="{Binding PlacementTarget.DataContext.SnoozeCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"><MenuItem.CommandParameter><sys:Int32>15</sys:Int32></MenuItem.CommandParameter></MenuItem>
+                    </ContextMenu>
+                </Button.ContextMenu>
+            </Button>
+            <Button Content="{loc:Text Dismiss}" Command="{Binding DismissCommand}" Margin="0,0,8,8"/>
+        </WrapPanel>
+    </StackPanel>
+</Window>
