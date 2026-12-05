@@ -2,6 +2,7 @@ using MeetingNotifier.Models;
 using MeetingNotifier.Services;
 using MeetingNotifier.ViewModels;
 using Microsoft.Extensions.Logging.Abstractions;
+using System.Globalization;
 
 namespace MeetingNotifier.Tests;
 
@@ -155,6 +156,119 @@ public sealed class ReminderServiceTests : IDisposable
         Assert.True(closed);
         Assert.Empty(service.Due([meeting], start.AddTicks(-1)));
         Assert.Single(service.Due([meeting], start));
+    }
+
+    [Fact]
+    public void NextReminderFollowsConfiguredThresholdsAndMeetingEnd()
+    {
+        var meeting = Event();
+        meeting.End = start.AddMinutes(3);
+        var service = Create();
+        Assert.Equal(start.AddMinutes(-10), service.NextReminder(meeting, start.AddMinutes(-14)));
+        Assert.Equal(start, service.NextReminder(meeting, start.AddSeconds(-1)));
+        Assert.Null(service.NextReminder(meeting, start));
+        service.Dismiss(meeting);
+        Assert.Null(service.NextReminder(meeting, start.AddMinutes(-14)));
+    }
+
+    [Fact]
+    public void NextReminderTracksConfigurationChangesAndAlreadyTriggeredThresholds()
+    {
+        Directory.CreateDirectory(directory);
+        var config = new ReminderConfiguration { ReminderMinutes = [0, 10, 5] };
+        var service = new ReminderService(config, Path.Combine(directory, "state.json"), NullLogger<ReminderService>.Instance);
+        var meeting = Event();
+        Assert.Single(service.Due([meeting], start.AddMinutes(-10)));
+        Assert.Equal(start.AddMinutes(-5), service.NextReminder(meeting, start.AddMinutes(-10)));
+        config.ReminderMinutes = [0, 2, 10];
+        Assert.Equal(start.AddMinutes(-2), service.NextReminder(meeting, start.AddMinutes(-10)));
+        Assert.Equal(start.AddMinutes(-2), service.NextReminder(meeting, start.AddMinutes(-11)));
+    }
+
+    [Fact]
+    public void SnoozeUntilNextReminderCannotGoPastMeetingStart()
+    {
+        Directory.CreateDirectory(directory);
+        var config = new ReminderConfiguration { ReminderMinutes = [-5] };
+        var service = new ReminderService(config, Path.Combine(directory, "state.json"), NullLogger<ReminderService>.Instance);
+        var meeting = Event();
+        var clock = new TestTimeProvider(new DateTimeOffset(start.AddSeconds(-30)));
+        var vm = new ReminderViewModel(meeting, service, NullLogger<ReminderViewModel>.Instance, clock);
+        Assert.Contains("5:30", vm.NextReminderTiming);
+        Assert.False(vm.SnoozeUntilNextReminderCommand.CanExecute(null));
+        vm.SnoozeUntilNextReminderCommand.Execute(null);
+        Assert.NotEmpty(vm.Error);
+        Assert.Single(service.Due([meeting], start.AddMinutes(5)));
+    }
+
+    [Fact]
+    public void NextReminderShowsPostStartThresholdButSnoozeIsUnavailable()
+    {
+        var meeting = Event();
+        var clock = new TestTimeProvider(new DateTimeOffset(start.AddMinutes(1)));
+        var vm = new ReminderViewModel(meeting, Create(), NullLogger<ReminderViewModel>.Instance, clock);
+        Assert.Contains("4:00", vm.NextReminderTiming);
+        Assert.False(vm.SnoozeUntilNextReminderCommand.CanExecute(null));
+        clock.Now = new DateTimeOffset(start.AddMinutes(5));
+        vm.Refresh();
+        Assert.False(vm.SnoozeUntilNextReminderCommand.CanExecute(null));
+        Assert.DoesNotContain(":", vm.NextReminderTiming);
+    }
+
+    [Fact]
+    public void NextReminderCountdownAndSnoozeUseExactThreshold()
+    {
+        var meeting = Event();
+        var service = Create();
+        var clock = new TestTimeProvider(new DateTimeOffset(start.AddMinutes(-10).AddSeconds(-30)));
+        var vm = new ReminderViewModel(meeting, service, NullLogger<ReminderViewModel>.Instance, clock);
+        bool closed = false;
+        vm.CloseRequested += (_, _) => closed = true;
+        Assert.Contains("10:30", vm.Timing);
+        Assert.Contains("0:30", vm.NextReminderTiming);
+        Assert.True(vm.SnoozeUntilNextReminderCommand.CanExecute(null));
+        vm.SnoozeUntilNextReminderCommand.Execute(null);
+        Assert.True(closed);
+        Assert.Empty(service.Due([meeting], start.AddMinutes(-10).AddTicks(-1)));
+        Assert.Single(service.Due([meeting], start.AddMinutes(-10)));
+        Assert.Empty(service.Due([meeting], start.AddMinutes(-10).AddSeconds(1)));
+    }
+
+    [Fact]
+    public void SnoozeUntilNextReminderRejectsStaleDisplayedThreshold()
+    {
+        var meeting = Event();
+        var service = Create();
+        var clock = new TestTimeProvider(new DateTimeOffset(start.AddMinutes(-10).AddSeconds(-1)));
+        var vm = new ReminderViewModel(meeting, service, NullLogger<ReminderViewModel>.Instance, clock);
+        bool closed = false;
+        vm.CloseRequested += (_, _) => closed = true;
+        clock.Now = new DateTimeOffset(start.AddMinutes(-10));
+        vm.SnoozeUntilNextReminderCommand.Execute(null);
+        Assert.False(closed);
+        Assert.NotEmpty(vm.Error);
+        Assert.Contains("5:00", vm.NextReminderTiming);
+        Assert.Single(service.Due([meeting], start.AddMinutes(-10)));
+    }
+
+    [Theory]
+    [InlineData("en", "Starts in 10:30", "Next reminder in 0:30", "No further reminders scheduled")]
+    [InlineData("fr", "Commence dans 10:30", "Prochain rappel dans 0:30", "Aucun autre rappel prévu")]
+    public void CountdownLabelsAreLocalized(string language, string meetingText, string nextText, string noneText)
+    {
+        var previous = CultureInfo.CurrentUICulture;
+        try
+        {
+            CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(language);
+            var clock = new TestTimeProvider(new DateTimeOffset(start.AddMinutes(-10).AddSeconds(-30)));
+            var vm = new ReminderViewModel(Event(), Create(), NullLogger<ReminderViewModel>.Instance, clock);
+            Assert.Equal(meetingText, vm.Timing);
+            Assert.Equal(nextText, vm.NextReminderTiming);
+            clock.Now = new DateTimeOffset(start.AddMinutes(5));
+            vm.Refresh();
+            Assert.Equal(noneText, vm.NextReminderTiming);
+        }
+        finally { CultureInfo.CurrentUICulture = previous; }
     }
 
     private sealed class TestTimeProvider(DateTimeOffset now) : TimeProvider

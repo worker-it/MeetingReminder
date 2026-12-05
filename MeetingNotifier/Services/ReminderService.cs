@@ -64,6 +64,25 @@ public sealed class ReminderService
         snoozedUntil[meeting.Key] = now.AddMinutes(minutes);
     }
 
+    public DateTime? NextReminder(CalendarEvent meeting, DateTime now)
+    {
+        if (dismissed.ContainsKey(meeting.Key) || now >= meeting.End) return null;
+        triggered.TryGetValue(meeting.Key, out var pastThresholds);
+        return configuration.ReminderMinutes
+            .Where(minutes => pastThresholds is null || !pastThresholds.Contains(minutes))
+            .Select(minutes => meeting.Start.AddMinutes(-minutes))
+            .Where(time => time > now && time < meeting.End)
+            .Select(time => (DateTime?)time)
+            .Min();
+    }
+
+    public void SnoozeUntil(CalendarEvent meeting, DateTime now, DateTime deadline)
+    {
+        if (deadline <= now || deadline > meeting.Start)
+            throw new ArgumentOutOfRangeException(nameof(deadline));
+        snoozedUntil[meeting.Key] = deadline;
+    }
+
     public void Dismiss(CalendarEvent meeting)
     {
         dismissed[meeting.Key] = meeting.End.ToUniversalTime();

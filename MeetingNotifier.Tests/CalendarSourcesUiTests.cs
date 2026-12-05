@@ -251,6 +251,11 @@ public sealed class CalendarSourcesUiTests
                 AssertTitleBar(reminderWindow, false);
                 Assert.Equal("Meeting reminder", reminderWindow.Title);
                 var snoozeButton = Assert.IsType<Button>(reminderWindow.FindName("SnoozeButton"));
+                var nextReminderText = Assert.IsType<TextBlock>(reminderWindow.FindName("NextReminderText"));
+                var snoozeNext = Assert.IsType<Button>(reminderWindow.FindName("SnoozeUntilNextReminderButton"));
+                Assert.Equal(reminderVm.NextReminderTiming, nextReminderText.Text);
+                Assert.Equal("Snooze until next reminder", snoozeNext.Content);
+                Assert.True(snoozeNext.IsEnabled);
                 Assert.Equal("Snooze", System.Windows.Automation.AutomationProperties.GetName(snoozeButton));
                 snoozeButton.RaiseEvent(new System.Windows.RoutedEventArgs(Button.ClickEvent));
                 var menu = Assert.IsType<ContextMenu>(snoozeButton.ContextMenu);
@@ -269,6 +274,7 @@ public sealed class CalendarSourcesUiTests
                 meeting.Start = DateTime.Now.AddSeconds(30);
                 reminderVm.Refresh();
                 Assert.False(snoozeButton.IsEnabled);
+                Assert.True(snoozeNext.IsEnabled);
                 Assert.All(choices, choice => Assert.False(choice.IsEnabled));
                 meeting.Start = originalStart;
                 reminderVm.Refresh();

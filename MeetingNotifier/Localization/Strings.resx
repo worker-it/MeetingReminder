@@ -57,6 +57,9 @@
   <data name="Snooze" xml:space="preserve"><value>Snooze</value></data>
   <data name="SnoozeHelp" xml:space="preserve"><value>Choose a snooze duration that ends no later than the meeting start</value></data>
   <data name="SnoozeUnavailable" xml:space="preserve"><value>That snooze would end after the meeting starts. Choose a shorter duration if available.</value></data>
+  <data name="SnoozeUntilNextReminder" xml:space="preserve"><value>Snooze until next reminder</value></data>
+  <data name="SnoozeUntilNextReminderHelp" xml:space="preserve"><value>Available when the next reminder is no later than the meeting start.</value></data>
+  <data name="NextReminderUnavailable" xml:space="preserve"><value>The next reminder has changed or is no longer available. Review the updated time.</value></data>
   <data name="SnoozeMinute" xml:space="preserve"><value>1 minute</value></data>
   <data name="SnoozeTwoMinutes" xml:space="preserve"><value>2 minutes</value></data>
   <data name="SnoozeFiveMinutes" xml:space="preserve"><value>5 minutes</value></data>
@@ -70,8 +73,10 @@
   <data name="StartupFailed" xml:space="preserve"><value>Unable to start Meeting Reminder: {0}</value></data>
   <data name="LinkWaitingSave" xml:space="preserve"><value>Waiting to be saved and checked.</value></data>
   <data name="LinkChanged" xml:space="preserve"><value>Link changed: save before checking.</value></data>
-  <data name="StartsIn" xml:space="preserve"><value>Starts in {0} min</value></data>
+  <data name="StartsIn" xml:space="preserve"><value>Starts in {0}</value></data>
   <data name="StartedAt" xml:space="preserve"><value>Started at {0:t}</value></data>
+  <data name="NextReminderIn" xml:space="preserve"><value>Next reminder in {0}</value></data>
+  <data name="NoNextReminder" xml:space="preserve"><value>No further reminders scheduled</value></data>
   <data name="TeamsError" xml:space="preserve"><value>Unable to open the Teams link.</value></data>
   <data name="DismissError" xml:space="preserve"><value>Unable to save the dismissal. Try again.</value></data>
   <data name="LoadingCalendars" xml:space="preserve"><value>Loading calendars...</value></data>

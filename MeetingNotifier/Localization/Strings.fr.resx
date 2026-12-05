@@ -57,6 +57,9 @@
   <data name="Snooze" xml:space="preserve"><value>Reporter</value></data>
   <data name="SnoozeHelp" xml:space="preserve"><value>Choisir un report qui se termine au plus tard au début de la réunion</value></data>
   <data name="SnoozeUnavailable" xml:space="preserve"><value>Ce report se terminerait après le début de la réunion. Choisissez une durée plus courte si possible.</value></data>
+  <data name="SnoozeUntilNextReminder" xml:space="preserve"><value>Reporter au prochain rappel</value></data>
+  <data name="SnoozeUntilNextReminderHelp" xml:space="preserve"><value>Disponible si le prochain rappel est au plus tard au début de la réunion.</value></data>
+  <data name="NextReminderUnavailable" xml:space="preserve"><value>Le prochain rappel a changé ou n'est plus disponible. Vérifiez le nouveau délai.</value></data>
   <data name="SnoozeMinute" xml:space="preserve"><value>1 minute</value></data>
   <data name="SnoozeTwoMinutes" xml:space="preserve"><value>2 minutes</value></data>
   <data name="SnoozeFiveMinutes" xml:space="preserve"><value>5 minutes</value></data>
@@ -70,8 +73,10 @@
   <data name="StartupFailed" xml:space="preserve"><value>Impossible de démarrer Meeting Reminder : {0}</value></data>
   <data name="LinkWaitingSave" xml:space="preserve"><value>En attente d'enregistrement et de vérification.</value></data>
   <data name="LinkChanged" xml:space="preserve"><value>Lien modifié : enregistrez avant de vérifier.</value></data>
-  <data name="StartsIn" xml:space="preserve"><value>Commence dans {0} min</value></data>
+  <data name="StartsIn" xml:space="preserve"><value>Commence dans {0}</value></data>
   <data name="StartedAt" xml:space="preserve"><value>Commencée à {0:t}</value></data>
+  <data name="NextReminderIn" xml:space="preserve"><value>Prochain rappel dans {0}</value></data>
+  <data name="NoNextReminder" xml:space="preserve"><value>Aucun autre rappel prévu</value></data>
   <data name="TeamsError" xml:space="preserve"><value>Impossible d'ouvrir le lien Teams.</value></data>
   <data name="DismissError" xml:space="preserve"><value>Impossible d'enregistrer l'acquittement. Réessayez.</value></data>
   <data name="LoadingCalendars" xml:space="preserve"><value>Chargement du calendrier…</value></data>

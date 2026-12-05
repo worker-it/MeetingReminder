@@ -13,11 +13,13 @@ public partial class ReminderViewModel : ObservableObject
     private readonly ReminderService reminders;
     private readonly ILogger logger;
     private readonly TimeProvider timeProvider;
+    private DateTime? displayedNextReminder;
     public event EventHandler? CloseRequested;
     public string Subject => meeting.Subject;
     public bool HasTeamsLink => !string.IsNullOrWhiteSpace(meeting.TeamsMeetingUrl);
     public bool CanSnooze => CanSnoozeDuration(1);
     [ObservableProperty] private string timing = "";
+    [ObservableProperty] private string nextReminderTiming = "";
     [ObservableProperty] private string error = "";
 
     public ReminderViewModel(CalendarEvent meeting, ReminderService reminders, ILogger logger, TimeProvider? timeProvider = null)
@@ -31,10 +33,24 @@ public partial class ReminderViewModel : ObservableObject
 
     public void Refresh()
     {
-        var minutes = (int)Math.Ceiling((meeting.Start - timeProvider.GetLocalNow().LocalDateTime).TotalMinutes);
-        Timing = minutes > 0 ? Text.Format("StartsIn", minutes) : Text.Format("StartedAt", meeting.Start);
+        var now = timeProvider.GetLocalNow().LocalDateTime;
+        var remaining = meeting.Start - now;
+        Timing = remaining > TimeSpan.Zero ? Text.Format("StartsIn", FormatCountdown(remaining)) : Text.Format("StartedAt", meeting.Start);
+        displayedNextReminder = reminders.NextReminder(meeting, now);
+        NextReminderTiming = displayedNextReminder is { } next
+            ? Text.Format("NextReminderIn", FormatCountdown(next - now))
+            : Text.Get("NoNextReminder");
         OnPropertyChanged(nameof(CanSnooze));
         SnoozeCommand.NotifyCanExecuteChanged();
+        SnoozeUntilNextReminderCommand.NotifyCanExecuteChanged();
+    }
+
+    private static string FormatCountdown(TimeSpan remaining)
+    {
+        var seconds = (long)Math.Ceiling(remaining.TotalSeconds);
+        return seconds >= 3600
+            ? $"{seconds / 3600}:{seconds % 3600 / 60:00}:{seconds % 60:00}"
+            : $"{seconds / 60}:{seconds % 60:00}";
     }
 
     [RelayCommand]
@@ -58,6 +74,25 @@ public partial class ReminderViewModel : ObservableObject
             return;
         }
         reminders.Snooze(meeting, now, minutes);
+        CloseRequested?.Invoke(this, EventArgs.Empty);
+    }
+
+    private bool CanSnoozeUntilNextReminder() =>
+        displayedNextReminder is { } next &&
+        next <= meeting.Start && next > timeProvider.GetLocalNow().LocalDateTime;
+
+    [RelayCommand(CanExecute = nameof(CanSnoozeUntilNextReminder))]
+    private void SnoozeUntilNextReminder()
+    {
+        var now = timeProvider.GetLocalNow().LocalDateTime;
+        var next = reminders.NextReminder(meeting, now);
+        if (next is null || next != displayedNextReminder || next > meeting.Start)
+        {
+            Refresh();
+            Error = Text.Get("NextReminderUnavailable");
+            return;
+        }
+        reminders.SnoozeUntil(meeting, now, next.Value);
         CloseRequested?.Invoke(this, EventArgs.Empty);
     }
 
