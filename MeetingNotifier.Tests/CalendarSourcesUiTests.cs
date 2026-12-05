@@ -108,10 +108,15 @@ public sealed class CalendarSourcesUiTests
                 Assert.Contains("Cliquez pour ouvrir les journaux", Assert.IsType<string>(frenchIndicator.ToolTip));
                 Assert.Contains("État Microsoft Graph", System.Windows.Automation.AutomationProperties.GetName(frenchIndicator));
                 Assert.Equal("En attente d'enregistrement et de vérification.", new CalendarLinkViewModel().Status);
-                var frenchReminder = new ReminderWindow { ShowInTaskbar = false, Opacity = 0 };
+                var frenchReminderVm = new ReminderViewModel(
+                    new CalendarEvent { Id = "french", Start = DateTime.Now.AddMinutes(2), End = DateTime.Now.AddHours(1) },
+                    reminder, NullLogger<ReminderViewModel>.Instance);
+                var frenchReminder = new ReminderWindow { ShowInTaskbar = false, Opacity = 0, DataContext = new[] { frenchReminderVm } };
                 theme.RegisterWindow(frenchReminder);
+                frenchReminder.Show();
+                frenchReminder.UpdateLayout();
                 Assert.Equal("Rappel de réunion", frenchReminder.Title);
-                var frenchSnooze = Assert.IsType<Button>(frenchReminder.FindName("SnoozeButton"));
+                var frenchSnooze = ReminderElement<Button>(frenchReminder, frenchReminderVm, "SnoozeButton");
                 Assert.Equal("Reporter", System.Windows.Automation.AutomationProperties.GetName(frenchSnooze));
                 frenchReminder.Close();
                 frenchWindow.Close();
@@ -240,19 +245,103 @@ public sealed class CalendarSourcesUiTests
                 window.UpdateLayout();
                 Assert.True(sound.IsVisible);
                 Assert.False(sound.IsChecked);
+                var now = DateTime.Now;
+                var firstMeeting = new CalendarEvent { Id = "live-1", Subject = "First", Start = now.AddMinutes(4), End = now.AddHours(1) };
+                var secondMeeting = new CalendarEvent { Id = "live-2", Subject = "Second", Start = now.AddMinutes(25), End = now.AddHours(1) };
+                foreach (var due in reminder.Due([firstMeeting, secondMeeting], now)) notification.Show(due);
+                var firstWindow = Assert.Single(app.Windows.OfType<ReminderWindow>());
+                var liveItems = Assert.IsAssignableFrom<IList<ReminderViewModel>>(firstWindow.DataContext);
+                Assert.Single(liveItems);
+                foreach (var due in reminder.Due([secondMeeting], now.AddMinutes(5))) notification.Show(due);
+                Assert.Same(firstWindow, Assert.Single(app.Windows.OfType<ReminderWindow>()));
+                Assert.Equal(["First", "Second"], liveItems.Select(item => item.Subject));
+                notification.Show(firstMeeting);
+                Assert.Equal(2, liveItems.Count);
+                var updatedMeeting = new CalendarEvent { Id = firstMeeting.Id, Subject = "Updated", Start = firstMeeting.Start, End = firstMeeting.End };
+                notification.Reconcile([updatedMeeting, secondMeeting]);
+                Assert.Equal("Updated", liveItems[0].Subject);
+                liveItems[0].SnoozeUntilNextReminderCommand.Execute(null);
+                Assert.Equal("Second", Assert.Single(liveItems).Subject);
+                Assert.Same(firstWindow, Assert.Single(app.Windows.OfType<ReminderWindow>()));
+                Assert.Empty(reminder.Due([updatedMeeting], now.AddSeconds(1)));
+                notification.Show(updatedMeeting);
+                Assert.Equal(2, liveItems.Count);
+                notification.Reconcile([secondMeeting]);
+                Assert.Equal("Second", Assert.Single(liveItems).Subject);
+                notification.Reconcile([]);
+                Assert.Empty(app.Windows.OfType<ReminderWindow>());
+                notification.Show(secondMeeting);
+                Assert.Single(app.Windows.OfType<ReminderWindow>());
+                notification.CloseAll();
+                Assert.Empty(app.Windows.OfType<ReminderWindow>());
+
+                var manyMeetings = Enumerable.Range(0, 10).Select(i => new CalendarEvent
+                {
+                    Id = $"many-{i}", Subject = $"Meeting {i}", Start = DateTime.Now.AddMinutes(30 + i),
+                    End = DateTime.Now.AddHours(2)
+                }).ToArray();
+                foreach (var item in manyMeetings.Reverse()) notification.Show(item);
+                var groupedWindow = Assert.Single(app.Windows.OfType<ReminderWindow>());
+                groupedWindow.UpdateLayout();
+                var grouped = Assert.IsAssignableFrom<IList<ReminderViewModel>>(groupedWindow.DataContext);
+                Assert.Equal(manyMeetings.Select(item => item.Subject), grouped.Select(item => item.Subject));
+                var groupedScroll = Assert.IsType<ScrollViewer>(FindVisualChildOrNull<ScrollViewer>(groupedWindow));
+                Assert.True(groupedScroll.ScrollableHeight > 0);
+                var later = grouped[1];
+                var laterButton = ReminderElement<Button>(groupedWindow, later, "SnoozeButton");
+                laterButton.RaiseEvent(new System.Windows.RoutedEventArgs(Button.ClickEvent));
+                var laterMenu = Assert.IsType<ContextMenu>(laterButton.ContextMenu);
+                Assert.Same(later.SnoozeCommand, Assert.IsType<MenuItem>(laterMenu.Items[0]).Command);
+                Assert.IsType<MenuItem>(laterMenu.Items[0]).Command.Execute(1);
+                Assert.Equal(9, grouped.Count);
+                Assert.Equal("Meeting 0", grouped[0].Subject);
+                Assert.Same(groupedWindow, Assert.Single(app.Windows.OfType<ReminderWindow>()));
+                laterMenu.IsOpen = false;
+                grouped[1].DismissCommand.Execute(null);
+                Assert.Equal(8, grouped.Count);
+                Assert.Equal("Meeting 0", grouped[0].Subject);
+                Assert.Equal("Meeting 3", grouped[1].Subject);
+                groupedWindow.Close();
+                Assert.Empty(grouped);
+                notification.Show(manyMeetings[0]);
+                Assert.Single(app.Windows.OfType<ReminderWindow>());
+                notification.CloseAll();
+
+                var testClock = new ReminderClock(DateTimeOffset.Now);
+                var timedFirst = new ReminderViewModel(manyMeetings[0], reminder, NullLogger<ReminderViewModel>.Instance, testClock);
+                var timedSecond = new ReminderViewModel(manyMeetings[1], reminder, NullLogger<ReminderViewModel>.Instance, testClock);
+                var timedWindow = new ReminderWindow { DataContext = new[] { timedFirst, timedSecond }, ShowInTaskbar = false, Opacity = 0 };
+                timedWindow.Show();
+                var firstTiming = timedFirst.Timing;
+                var secondTiming = timedSecond.Timing;
+                var firstNext = timedFirst.NextReminderTiming;
+                var secondNext = timedSecond.NextReminderTiming;
+                testClock.Now = testClock.Now.AddSeconds(10);
+                var timerFrame = new DispatcherFrame();
+                var timerWait = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(1300) };
+                timerWait.Tick += (_, _) => { timerWait.Stop(); timerFrame.Continue = false; };
+                timerWait.Start();
+                Dispatcher.PushFrame(timerFrame);
+                Assert.NotEqual(firstTiming, timedFirst.Timing);
+                Assert.NotEqual(secondTiming, timedSecond.Timing);
+                Assert.NotEqual(firstNext, timedFirst.NextReminderTiming);
+                Assert.NotEqual(secondNext, timedSecond.NextReminderTiming);
+                timedWindow.Close();
+
                 var reminderWindow = new ReminderWindow { ShowInTaskbar = false, Opacity = 0 };
                 theme.RegisterWindow(reminderWindow);
                 var meeting = new CalendarEvent { Id = "snooze-ui", Subject = "Test", Start = DateTime.Now.AddMinutes(16), End = DateTime.Now.AddHours(1) };
                 var reminderVm = new ReminderViewModel(meeting, reminder, NullLogger<ReminderViewModel>.Instance);
                 bool closeRequested = false;
                 reminderVm.CloseRequested += (_, _) => closeRequested = true;
-                reminderWindow.DataContext = reminderVm;
+                reminderWindow.DataContext = new[] { reminderVm };
                 reminderWindow.Show();
+                reminderWindow.UpdateLayout();
                 AssertTitleBar(reminderWindow, false);
                 Assert.Equal("Meeting reminder", reminderWindow.Title);
-                var snoozeButton = Assert.IsType<Button>(reminderWindow.FindName("SnoozeButton"));
-                var nextReminderText = Assert.IsType<TextBlock>(reminderWindow.FindName("NextReminderText"));
-                var snoozeNext = Assert.IsType<Button>(reminderWindow.FindName("SnoozeUntilNextReminderButton"));
+                var snoozeButton = ReminderElement<Button>(reminderWindow, reminderVm, "SnoozeButton");
+                var nextReminderText = ReminderElement<TextBlock>(reminderWindow, reminderVm, "NextReminderText");
+                var snoozeNext = ReminderElement<Button>(reminderWindow, reminderVm, "SnoozeUntilNextReminderButton");
                 Assert.Equal(reminderVm.NextReminderTiming, nextReminderText.Text);
                 Assert.Equal("Snooze until next reminder", snoozeNext.Content);
                 Assert.True(snoozeNext.IsEnabled);
@@ -510,6 +599,19 @@ public sealed class CalendarSourcesUiTests
         Assert.True(green.G > green.R && green.G > green.B, $"Healthy indicator: {green}");
         Assert.True(red.R > red.G && red.R > red.B, $"Error indicator: {red}");
         vm.GraphHealth = SourceHealth.Pending;
+    }
+
+    private static T ReminderElement<T>(ReminderWindow window, ReminderViewModel reminder, string name) where T : class
+    {
+        var list = Assert.IsType<ItemsControl>(window.FindName("RemindersList"));
+        var container = Assert.IsType<ContentPresenter>(list.ItemContainerGenerator.ContainerFromItem(reminder));
+        return Assert.IsType<T>(list.ItemTemplate.FindName(name, container));
+    }
+
+    private sealed class ReminderClock(DateTimeOffset now) : TimeProvider
+    {
+        public DateTimeOffset Now { get; set; } = now;
+        public override DateTimeOffset GetUtcNow() => Now.ToUniversalTime();
     }
 
     private static T? FindVisualChildOrNull<T>(System.Windows.DependencyObject parent) where T : System.Windows.DependencyObject

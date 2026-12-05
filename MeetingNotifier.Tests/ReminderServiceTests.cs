@@ -235,6 +235,61 @@ public sealed class ReminderServiceTests : IDisposable
     }
 
     [Fact]
+    public void OpenReminderUsesRefreshedMeetingDetailsAndEndTime()
+    {
+        var meeting = Event();
+        var service = Create();
+        var clock = new TestTimeProvider(new DateTimeOffset(start.AddMinutes(1)));
+        var vm = new ReminderViewModel(meeting, service, NullLogger<ReminderViewModel>.Instance, clock);
+        Assert.Contains("4:00", vm.NextReminderTiming);
+        Assert.False(vm.HasTeamsLink);
+        var updated = new CalendarEvent
+        {
+            Id = meeting.Id,
+            Start = meeting.Start,
+            End = start.AddMinutes(3),
+            Subject = "Updated",
+            TeamsMeetingUrl = "https://teams.microsoft.com/"
+        };
+        var changed = new List<string?>();
+        vm.PropertyChanged += (_, args) => changed.Add(args.PropertyName);
+        vm.UpdateMeeting(updated);
+        Assert.Equal("Updated", vm.Subject);
+        Assert.True(vm.HasTeamsLink);
+        Assert.Contains(nameof(vm.Subject), changed);
+        Assert.Contains(nameof(vm.HasTeamsLink), changed);
+        Assert.DoesNotContain(":", vm.NextReminderTiming);
+    }
+
+    [Fact]
+    public void OpenRemindersUpdateIndependentlyAndSnoozeOnlyTheirOwnMeeting()
+    {
+        var first = Event();
+        var second = new CalendarEvent { Id = "456", Subject = "Second", Start = start.AddMinutes(6), End = start.AddHours(1) };
+        var service = Create();
+        var clock = new TestTimeProvider(new DateTimeOffset(start.AddMinutes(-6)));
+        Assert.Equal(2, service.Due([first, second], clock.Now.LocalDateTime).Count());
+        var firstVm = new ReminderViewModel(first, service, NullLogger<ReminderViewModel>.Instance, clock);
+        var secondVm = new ReminderViewModel(second, service, NullLogger<ReminderViewModel>.Instance, clock);
+        Assert.True(firstVm.SnoozeCommand.CanExecute(5));
+        Assert.True(secondVm.SnoozeCommand.CanExecute(10));
+
+        clock.Now = clock.Now.AddMinutes(2);
+        firstVm.Refresh();
+        secondVm.Refresh();
+        Assert.Contains("4:00", firstVm.Timing);
+        Assert.Contains("10:00", secondVm.Timing);
+        Assert.Contains("3:00", firstVm.NextReminderTiming);
+        Assert.False(firstVm.SnoozeCommand.CanExecute(5));
+        Assert.True(secondVm.SnoozeCommand.CanExecute(10));
+
+        firstVm.SnoozeUntilNextReminderCommand.Execute(null);
+        Assert.Empty(service.Due([first], start.AddMinutes(-1).AddTicks(-1)));
+        Assert.Single(service.Due([first], start.AddMinutes(-1)));
+        Assert.Single(service.Due([second], start.AddMinutes(-4)));
+    }
+
+    [Fact]
     public void SnoozeUntilNextReminderRejectsStaleDisplayedThreshold()
     {
         var meeting = Event();

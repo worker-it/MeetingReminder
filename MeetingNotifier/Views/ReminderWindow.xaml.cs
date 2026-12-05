@@ -10,17 +10,22 @@ public partial class ReminderWindow : System.Windows.Window
     public ReminderWindow()
     {
         InitializeComponent();
-        timer.Tick += (_, _) => (DataContext as ReminderViewModel)?.Refresh();
+        MaxHeight = Math.Max(200, System.Windows.SystemParameters.WorkArea.Height - 32);
+        timer.Tick += (_, _) =>
+        {
+            if (DataContext is IEnumerable<ReminderViewModel> reminders)
+                foreach (var reminder in reminders) reminder.Refresh();
+        };
         Loaded += (_, _) => timer.Start();
         Closed += (_, _) => timer.Stop();
     }
 
     private void SnoozeButton_Click(object sender, System.Windows.RoutedEventArgs e)
     {
-        if (DataContext is not ReminderViewModel viewModel) return;
+        if (sender is not System.Windows.Controls.Button button || button.DataContext is not ReminderViewModel viewModel) return;
         viewModel.Refresh();
         if (!viewModel.CanSnooze) return;
-        SnoozeButton.ContextMenu.PlacementTarget = SnoozeButton;
-        SnoozeButton.ContextMenu.IsOpen = true;
+        button.ContextMenu.PlacementTarget = button;
+        button.ContextMenu.IsOpen = true;
     }
 }

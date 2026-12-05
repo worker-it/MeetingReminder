@@ -132,7 +132,7 @@ public partial class MainViewModel : ObservableObject
             PruneFeeds(icsEvents, IcsLinks.Select(x => x.Url));
             PruneFeeds(googleEvents, GoogleLinks.Select(x => x.Url));
             MergeFeedEvents();
-            notifications.Reconcile(events.Keys);
+            notifications.Reconcile(events.Values);
             UpdateUpcoming(DateTime.Now);
             ClientId = config.Configuration.ClientId;
             TenantId = config.Configuration.TenantId;
@@ -363,7 +363,7 @@ public partial class MainViewModel : ObservableObject
                     .Select(x => x.Key).ToList()) events.Remove(key);
                 foreach (var item in result.Graph.Events.Concat(result.Outlook.Events)) events[item.Key] = item;
                 MergeFeedEvents();
-                notifications.Reconcile(events.Keys);
+                notifications.Reconcile(events.Values);
                 UpdateUpcoming(now);
                 string summary = !result.Sources.Any(x => x.Enabled) ? Text.Get("NoSources") :
                     result.Sources.Any(x => x.Enabled && !x.Succeeded) ? Text.Get("SourcesUnavailable") : Text.Get("SourcesRefreshed");
@@ -378,7 +378,7 @@ public partial class MainViewModel : ObservableObject
             finally { refreshing = false; }
         }
         foreach (var key in events.Where(x => x.Value.End <= DateTime.Now).Select(x => x.Key).ToList()) events.Remove(key);
-        notifications.Reconcile(events.Keys);
+        notifications.Reconcile(events.Values);
         if (DateTime.Now < pausedUntil) return;
         try
         {

@@ -9,12 +9,13 @@ namespace MeetingNotifier.ViewModels;
 
 public partial class ReminderViewModel : ObservableObject
 {
-    private readonly CalendarEvent meeting;
+    private CalendarEvent meeting;
     private readonly ReminderService reminders;
     private readonly ILogger logger;
     private readonly TimeProvider timeProvider;
     private DateTime? displayedNextReminder;
     public event EventHandler? CloseRequested;
+    public DateTime Start => meeting.Start;
     public string Subject => meeting.Subject;
     public bool HasTeamsLink => !string.IsNullOrWhiteSpace(meeting.TeamsMeetingUrl);
     public bool CanSnooze => CanSnoozeDuration(1);
@@ -43,6 +44,17 @@ public partial class ReminderViewModel : ObservableObject
         OnPropertyChanged(nameof(CanSnooze));
         SnoozeCommand.NotifyCanExecuteChanged();
         SnoozeUntilNextReminderCommand.NotifyCanExecuteChanged();
+    }
+
+    public void UpdateMeeting(CalendarEvent updated)
+    {
+        if (updated.Key != meeting.Key)
+            throw new ArgumentException("The updated event must identify the same meeting.", nameof(updated));
+        if (ReferenceEquals(updated, meeting)) return;
+        meeting = updated;
+        OnPropertyChanged(nameof(Subject));
+        OnPropertyChanged(nameof(HasTeamsLink));
+        Refresh();
     }
 
     private static string FormatCountdown(TimeSpan remaining)
