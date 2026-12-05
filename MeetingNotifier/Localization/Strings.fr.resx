@@ -55,7 +55,8 @@
   <data name="ReminderTitle" xml:space="preserve"><value>Rappel de réunion</value></data>
   <data name="JoinTeams" xml:space="preserve"><value>Rejoindre Teams</value></data>
   <data name="Snooze" xml:space="preserve"><value>Reporter</value></data>
-  <data name="SnoozeHelp" xml:space="preserve"><value>Choisir la durée du report</value></data>
+  <data name="SnoozeHelp" xml:space="preserve"><value>Choisir un report qui se termine au plus tard au début de la réunion</value></data>
+  <data name="SnoozeUnavailable" xml:space="preserve"><value>Ce report se terminerait après le début de la réunion. Choisissez une durée plus courte si possible.</value></data>
   <data name="SnoozeMinute" xml:space="preserve"><value>1 minute</value></data>
   <data name="SnoozeTwoMinutes" xml:space="preserve"><value>2 minutes</value></data>
   <data name="SnoozeFiveMinutes" xml:space="preserve"><value>5 minutes</value></data>

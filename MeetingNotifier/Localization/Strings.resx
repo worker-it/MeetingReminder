@@ -55,7 +55,8 @@
   <data name="ReminderTitle" xml:space="preserve"><value>Meeting reminder</value></data>
   <data name="JoinTeams" xml:space="preserve"><value>Join Teams</value></data>
   <data name="Snooze" xml:space="preserve"><value>Snooze</value></data>
-  <data name="SnoozeHelp" xml:space="preserve"><value>Choose how long to snooze</value></data>
+  <data name="SnoozeHelp" xml:space="preserve"><value>Choose a snooze duration that ends no later than the meeting start</value></data>
+  <data name="SnoozeUnavailable" xml:space="preserve"><value>That snooze would end after the meeting starts. Choose a shorter duration if available.</value></data>
   <data name="SnoozeMinute" xml:space="preserve"><value>1 minute</value></data>
   <data name="SnoozeTwoMinutes" xml:space="preserve"><value>2 minutes</value></data>
   <data name="SnoozeFiveMinutes" xml:space="preserve"><value>5 minutes</value></data>

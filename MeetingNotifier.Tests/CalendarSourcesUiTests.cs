@@ -242,7 +242,7 @@ public sealed class CalendarSourcesUiTests
                 Assert.False(sound.IsChecked);
                 var reminderWindow = new ReminderWindow { ShowInTaskbar = false, Opacity = 0 };
                 theme.RegisterWindow(reminderWindow);
-                var meeting = new CalendarEvent { Id = "snooze-ui", Subject = "Test", Start = DateTime.Now.AddMinutes(15), End = DateTime.Now.AddHours(1) };
+                var meeting = new CalendarEvent { Id = "snooze-ui", Subject = "Test", Start = DateTime.Now.AddMinutes(16), End = DateTime.Now.AddHours(1) };
                 var reminderVm = new ReminderViewModel(meeting, reminder, NullLogger<ReminderViewModel>.Instance);
                 bool closeRequested = false;
                 reminderVm.CloseRequested += (_, _) => closeRequested = true;
@@ -261,6 +261,17 @@ public sealed class CalendarSourcesUiTests
                 Assert.Equal([1, 2, 5, 10, 15], choices.Select(x => (int)x.CommandParameter).ToArray());
                 Assert.Equal(["1 minute", "2 minutes", "5 minutes", "10 minutes", "15 minutes"], choices.Select(x => Assert.IsType<string>(x.Header)).ToArray());
                 Assert.All(choices, choice => Assert.Same(reminderVm.SnoozeCommand, choice.Command));
+                Assert.All(choices, choice => Assert.True(choice.IsEnabled));
+                var originalStart = meeting.Start;
+                meeting.Start = DateTime.Now.AddMinutes(4);
+                reminderVm.Refresh();
+                Assert.Equal([true, true, false, false, false], choices.Select(choice => choice.IsEnabled).ToArray());
+                meeting.Start = DateTime.Now.AddSeconds(30);
+                reminderVm.Refresh();
+                Assert.False(snoozeButton.IsEnabled);
+                Assert.All(choices, choice => Assert.False(choice.IsEnabled));
+                meeting.Start = originalStart;
+                reminderVm.Refresh();
                 choices[4].Command.Execute(choices[4].CommandParameter);
                 Assert.True(closeRequested);
                 Assert.Empty(reminder.Due([meeting], DateTime.Now.AddMinutes(14)));

@@ -1,5 +1,6 @@
 using MeetingNotifier.Models;
 using MeetingNotifier.Services;
+using MeetingNotifier.ViewModels;
 using Microsoft.Extensions.Logging.Abstractions;
 
 namespace MeetingNotifier.Tests;
@@ -106,6 +107,60 @@ public sealed class ReminderServiceTests : IDisposable
         Assert.Single(service.Due([meeting], start));
         service.Snooze(meeting, start, 5);
         Assert.Empty(service.Due([meeting], start.AddMinutes(5)));
+    }
+
+    [Theory]
+    [InlineData(15, 15, true)]
+    [InlineData(15, 10, true)]
+    [InlineData(5, 10, false)]
+    [InlineData(1, 1, true)]
+    [InlineData(0, 1, false)]
+    [InlineData(-5, 1, false)]
+    public void SnoozeChoicesCannotExceedMeetingStart(int remainingMinutes, int duration, bool expected)
+    {
+        var clock = new TestTimeProvider(new DateTimeOffset(start.AddMinutes(-remainingMinutes)));
+        var vm = new ReminderViewModel(Event(), Create(), NullLogger<ReminderViewModel>.Instance, clock);
+        Assert.Equal(expected, vm.SnoozeCommand.CanExecute(duration));
+        Assert.Equal(remainingMinutes >= 1, vm.CanSnooze);
+    }
+
+    [Fact]
+    public void SnoozeRechecksDeadlineWhenAnOldChoiceIsExecuted()
+    {
+        var meeting = Event();
+        var service = Create();
+        var clock = new TestTimeProvider(new DateTimeOffset(start.AddMinutes(-5)));
+        var vm = new ReminderViewModel(meeting, service, NullLogger<ReminderViewModel>.Instance, clock);
+        bool closed = false;
+        vm.CloseRequested += (_, _) => closed = true;
+        Assert.True(vm.SnoozeCommand.CanExecute(5));
+        clock.Now = clock.Now.AddTicks(1);
+        vm.SnoozeCommand.Execute(5);
+        Assert.False(closed);
+        Assert.False(vm.SnoozeCommand.CanExecute(5));
+        Assert.NotEmpty(vm.Error);
+        Assert.Single(service.Due([meeting], start.AddMinutes(-5).AddTicks(1)));
+    }
+
+    [Fact]
+    public void SnoozeMayEndExactlyAtMeetingStart()
+    {
+        var meeting = Event();
+        var service = Create();
+        var clock = new TestTimeProvider(new DateTimeOffset(start.AddMinutes(-5)));
+        var vm = new ReminderViewModel(meeting, service, NullLogger<ReminderViewModel>.Instance, clock);
+        bool closed = false;
+        vm.CloseRequested += (_, _) => closed = true;
+        vm.SnoozeCommand.Execute(5);
+        Assert.True(closed);
+        Assert.Empty(service.Due([meeting], start.AddTicks(-1)));
+        Assert.Single(service.Due([meeting], start));
+    }
+
+    private sealed class TestTimeProvider(DateTimeOffset now) : TimeProvider
+    {
+        public DateTimeOffset Now { get; set; } = now;
+        public override DateTimeOffset GetUtcNow() => Now.ToUniversalTime();
     }
 
     [Fact]

@@ -20,6 +20,7 @@
             <Button Content="{loc:Text JoinTeams}" Command="{Binding JoinCommand}" IsEnabled="{Binding HasTeamsLink}"
                     Style="{StaticResource PrimaryButton}" Margin="0,0,8,8"/>
             <Button x:Name="SnoozeButton" Click="SnoozeButton_Click" Margin="0,0,8,8"
+                    IsEnabled="{Binding CanSnooze}" ToolTip="{loc:Text SnoozeHelp}" ToolTipService.ShowOnDisabled="True"
                     AutomationProperties.Name="{loc:Text Snooze}" AutomationProperties.HelpText="{loc:Text SnoozeHelp}">
                 <StackPanel Orientation="Horizontal">
                     <TextBlock Text="{loc:Text Snooze}"/>
